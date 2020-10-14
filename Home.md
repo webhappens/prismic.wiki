@@ -103,13 +103,13 @@ The largest chunk size is 100 due to a limit on the Prismic API.
 
 ## Retrieving Single Documents
 
-In addition to retrieving all documents for a given Custom Type, you may also retrieve single records by passing an ID into the `find` method. This example will return an `Article` class instance for document ID `WAjgAygABN3B0a-a`:
+In addition to retrieving all documents for a given Custom Type, you may also retrieve single records by passing an ID into the `find` method:
 
 ```php
 $article = Article::find('WAjgAygABN3B0a-a');
 ```
 
-If no `Article` is found with that ID, it will return `null`.
+An `Article` instance will be returned. If no `Article` is found with that ID then `null` will be returned.
 
 ### Single Type Documents
 
