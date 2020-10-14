@@ -8,9 +8,9 @@
 
 # Defining Documents
 
-Each Custom Type within Prismic may have a corresponding document class in your project. Document classes make it easy for you to query your Prismic repository and organise your code around your content model.
+Each Custom Type within Prismic should have a corresponding document class in your project. Document classes make it easy for you to query your Prismic repository and organise your code around your content model.
 
-All document classes should extend the base `WebHappens\Prismic\Document` class and define a `protected static $type` property that matches the API ID of the Custom Type in Prismic.
+All document classes must extend the base `WebHappens\Prismic\Document` class and define a `protected static $type` property that matches the API ID of the Custom Type in Prismic.
 
 ```php
 <?php
@@ -48,7 +48,9 @@ public function register()
 
 # Retrieving Documents
 
-Once you have created a document class and its associated documents in Prismic, you are ready to start retrieving data from your repository. Passing the correct ref (Master, Release, Draft) to the Prismic API is automatically handled for you by the package.
+Once you have created a document class and its associated documents in Prismic, you are ready to start retrieving data from your repository. 
+
+> Passing the correct ref (Master, Release, Draft) to the Prismic API is automatically handled for you by the package.
 
 You may retrieve all documents for a Custom Type using the `all` method:
 
@@ -57,7 +59,7 @@ You may retrieve all documents for a Custom Type using the `all` method:
 $articles = Article::all();
 ```
 
-The results will be returned inside a Laravel Collection object.
+The documents will be returned inside a Laravel Collection object. If no documents are found, the Collection will be empty.
 
 ## Adding Additional Constraints
 
@@ -73,7 +75,7 @@ Article::where('featured', true)
 
 ## Chunking Results
 
-If you need to process a lot of Documents, use the `chunk` command. The `chunk` method will retrieve a "chunk" of documents, feeding them to a given Closure for processing. This will conserve memory when working with large result sets:
+If you need to process a lot of documents, use the `chunk` method to retrieve a "chunk" of documents and feed them to a given `Closure` for processing. This will conserve memory when working with large result sets:
 
 ```php
 // Process each Article in chunks of 100
@@ -84,7 +86,24 @@ Article::chunk(100, function ($articles) {
 });
 ```
 
-Please note that the largest chunk size is 100 due to a limit on the Prismic API.
+The largest chunk size is 100 due to a limit on the Prismic API.
 
 # Retrieving Single Documents
+
+In addition to retrieving all documents for a given Custom Type, you may also retrieve single records by passing an ID into the `find` method. Instead of returning a Laravel Collection, this method will return a document class instance:
+
+```php
+// Retrieve the Article document with an ID of WAjgAygABN3B0a-a
+$article = Article::find('WAjgAygABN3B0a-a');
+```
+
+If no `Article` is found with that ID, it will return `null`.
+
 ## Single Type Documents
+
+If you have created a 'single', rather than 'repeatable', Custom Type in Prismic, you may use the `single` method to retrieve it without having to pass an ID:
+
+```php
+// Retrieve the Homepage document
+$homepage = Homepage::single();
+```
