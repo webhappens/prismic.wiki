@@ -125,7 +125,7 @@ $homepage = Homepage::single();
 
 ## Querying
 
-The Prismic API has a wide range of predicates that can be used to query your repository. For each predicate you will find a corresponding `where` method, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
+The Prismic API has a wide range of predicates available for querying your content and the `WebHappens\Prismic\Query` class provides a convenient, fluent interface into this. For each predicate there is a corresponding `where` method, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
 
 There are two types of field that can be queried:
 
