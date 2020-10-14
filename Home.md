@@ -220,7 +220,7 @@ This is an alias for `whereAt`.
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$id` | The document ID |
+| `$id` | `string` The document ID |
 | `$value` | `integer` Maximum number of documents that a term may appear in to still be considered relevant |
 
 **whereNear**($field, $latitude, $longitude, $radius)
