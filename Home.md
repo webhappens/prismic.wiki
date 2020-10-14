@@ -69,6 +69,8 @@ Article::where('featured', true)
     ->get();
 ```
 
+> You should review all of the methods available in the Querying section of the documentation.
+
 ## Chunking Results
 
 If you need to process a lot of Documents, use the `chunk` command. The `chunk` method will retrieve a "chunk" of documents, feeding them to a given Closure for processing. This will conserve memory when working with large result sets:
