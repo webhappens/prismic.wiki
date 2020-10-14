@@ -6,7 +6,7 @@
   * [Single Type Documents](#single-type-documents)
 * **[Querying](#querying)**
   * [Retrieving Results](#retrieving-results)
-  * [Find By ID](#find-by-id)
+  * [Finding By ID](#finding-by-id)
   * [Where Predicates](#where-predicates)
   * [Ordering](#ordering)
   * [Pagination](#pagination)
@@ -149,7 +149,7 @@ Or if you just want to retrieve a single result, you can call the `first` method
 $person = Query::where('type', 'person')->where('name', 'John')->first();
 ```
 
-### Find By ID
+### Finding By ID
 
 If you already know the ID of document(s) you'd like to retrieve, you should use the `find` and `findMany` methods.
 
