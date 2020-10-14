@@ -125,7 +125,33 @@ $homepage = Homepage::single();
 
 ## Querying
 
-The `WebHappens\Prismic\Query` class provides a convenient, fluent interface to query the Prismic API.
+The Prismic API has a wide range of predicates that can be used to query your repository. For each predicate you will find a corresponding `where` method, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
+
+There are two types of field that can be queried:
+
+**Document fields**
+
+Available on all documents and typically include `type` `tags` and `id`. Query constraints against these fields do not have to be scoped to a specific Custom Type:
+
+```php
+$query = Query::whereIn('id', ['WAjgAygABN3B0a-a', 'Zr0uKxAjAB4AcBlv']);
+```
+
+**Content fields**
+
+Added by you to your Custom Types. When querying a content field you must also ensure a type is defined.
+
+The following example assumes a Custom Type with an API ID of 'person' and a `Key Text` field with an API ID of 'name'.
+
+```php
+$query = Query::where('type', 'person')->where('name', 'John');
+```
+
+Or if you're accessing the query methods via a document class:
+
+```php
+$query = Person::where('name', 'John');
+```
 
 ### Retrieving Results
 
@@ -143,13 +169,9 @@ $person = Query::where('type', 'person')->where('name', 'John')->first();
 
 ### Where Predicates
 
-The Prismic API has a wide range of predicates that can be used to query your repository. For each predicate you will find a corresponding `where` method below, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
-
 **where**($field, $value)
 
 This is an alias for `whereAt`.
-
-***
 
 **whereAt**($field, $value)
 
@@ -158,16 +180,12 @@ This is an alias for `whereAt`.
 | `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
 | `$value` | Single value (for all but `tags`)<br>Array of values (only for `tags`) |
 
-***
-
 **whereNot**($field, $value)
 
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
 | `$value` | `string` Single value |
-
-***
 
 **whereAny**($field, $values)
 
@@ -176,16 +194,12 @@ This is an alias for `whereAt`.
 | `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` |
 | `$values` | Array of values |
 
-***
-
 **whereIn**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Document fields: `id`<br>Content field types: `UID` |
 | `$values` | Array of values |
-
-***
 
 **whereFulltext**($field, $values)
 
@@ -194,4 +208,8 @@ This is an alias for `whereAt`.
 | `$field` | Content field types: `UID` `Key Text` `Rich Text` `Title` `Select` |
 | `$values` | String of space separated search terms |
 
-***
+**whereHas**($field)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Document fields: `id`<br>Content field types: `UID` |
