@@ -1,10 +1,10 @@
-* [Introduction](#introduction)
-* [Defining Documents](#defining-documents)
-* [Registering Documents](#registering-documents)
-* [Retrieving Documents](#retrieving-documents)
+* **[Introduction](#introduction)**
+* **[Defining Documents](#defining-documents)**
+* **[Registering Documents](#registering-documents)**
+* **[Retrieving Documents](#retrieving-documents)**
   * [Adding Additional Constraints](#adding-additional-constraints)
   * [Chunking Results](#chunking-results)
-* [Retrieving Single Documents](#retrieving-single-documents)
+* **[Retrieving Single Documents](#retrieving-single-documents)**
   * [Single Type Documents](#single-type-documents)
 
 # Introduction
