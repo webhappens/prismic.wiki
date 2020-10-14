@@ -58,10 +58,9 @@ Once you have created a document class and its associated documents in Prismic, 
 
 > Passing the correct ref (Master, Release, Draft) to the Prismic API is automatically handled for you by the package.
 
-You may retrieve all documents for a Custom Type using the `all` method:
+You may retrieve all documents for a Custom Type using the `all` method. For example, let's get all `Article` documents:
 
 ```php
-// Retrieve all Article documents
 $articles = Article::all();
 ```
 
@@ -90,10 +89,9 @@ Query::where('type', 'article')
 
 ### Chunking Results
 
-If you need to process a lot of documents, use the `chunk` method to retrieve a "chunk" of documents and feed them to a given `Closure` for processing. This will conserve memory when working with large result sets:
+If you need to process a lot of documents, use the `chunk` method to retrieve a small "chunk" of the results and feed them to a given `Closure` for processing. This will conserve memory when working with large result sets. For example, let's work through every `Article` in chunks of 100 results at a time:
 
 ```php
-// Process each Article in chunks of 100
 Article::chunk(100, function ($articles) {
     foreach ($articles as $article) {
         //
@@ -105,10 +103,9 @@ The largest chunk size is 100 due to a limit on the Prismic API.
 
 ## Retrieving Single Documents
 
-In addition to retrieving all documents for a given Custom Type, you may also retrieve single records by passing an ID into the `find` method. Instead of returning a Laravel Collection, this method will return a document class instance:
+In addition to retrieving all documents for a given Custom Type, you may also retrieve single records by passing an ID into the `find` method. This example will return an `Article` class instance for document ID `WAjgAygABN3B0a-a`:
 
 ```php
-// Retrieve the Article document with an ID of WAjgAygABN3B0a-a
 $article = Article::find('WAjgAygABN3B0a-a');
 ```
 
@@ -119,7 +116,6 @@ If no `Article` is found with that ID, it will return `null`.
 If you have created a 'single', rather than 'repeatable', Custom Type in Prismic, you may use the `single` method to retrieve it without having to pass an ID:
 
 ```php
-// Retrieve the Homepage document
 $homepage = Homepage::single();
 ```
 
