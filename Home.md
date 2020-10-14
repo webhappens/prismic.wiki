@@ -48,7 +48,7 @@ public function register()
 
 # Retrieving Documents
 
-Once you have created a document class and its associated documents in Prismic, you are ready to start retrieving data from your repository. 
+Once you have created a document class and its associated documents in Prismic, you are ready to start retrieving content from your repository. 
 
 > Passing the correct ref (Master, Release, Draft) to the Prismic API is automatically handled for you by the package.
 
