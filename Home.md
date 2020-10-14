@@ -5,6 +5,12 @@
   * [Chunking Results](#chunking-results)
 * **[Retrieving Single Documents](#retrieving-single-documents)**
   * [Single Type Documents](#single-type-documents)
+* **[Querying](#querying)**
+  * [Retrieving Results](#retrieving-results)
+  * [Where Clauses](#where-clauses)
+  * [Ordering](#ordering)
+  * [Pagination](#pagination)
+  * [Options](#options)
 
 # Defining Documents
 
@@ -71,7 +77,16 @@ Article::where('featured', true)
     ->get();
 ```
 
-> You should review all of the methods available in the Querying section of the documentation.
+The above is simply a more expressive way of doing:
+
+```php
+Query::where('type', 'article')
+    ->where('featured', true)
+    ->orderBy('title')
+    ->get();
+```
+
+> You should review all of the methods available in the [Querying](#querying) section of the documentation.
 
 ## Chunking Results
 
@@ -107,3 +122,22 @@ If you have created a 'single', rather than 'repeatable', Custom Type in Prismic
 // Retrieve the Homepage document
 $homepage = Homepage::single();
 ```
+
+# Querying
+
+The `WebHappens\Prismic\Query` class provides a convenient, fluent interface to query the Prismic API.
+
+## Retrieving Results
+
+To retrieve all results that match your query, you can call the `get` method.
+
+```php
+$people = Query::where('type', 'person')->get();
+```
+
+Or if you just want to retrieve a single result, you can call the `first` method:
+
+```php
+$person = Query::where('type', 'person')->where('name', 'John')->first();
+```
+
