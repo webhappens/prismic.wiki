@@ -178,38 +178,60 @@ This is an alias for `whereAt`.
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
-| `$value` | Single value (for all but `tags`)<br>Array of values (only for `tags`) |
+| `$value` | Single value (except for `tags`)<br>`array` Values (only for `tags`) |
 
 **whereNot**($field, $value)
 
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
-| `$value` | `string` Single value |
+| `$value` | Single value |
 
 **whereAny**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` |
-| `$values` | Array of values |
+| `$values` | `array` Values |
 
 **whereIn**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Document fields: `id`<br>Content field types: `UID` |
-| `$values` | Array of values |
+| `$values` | `array` Values |
 
 **whereFulltext**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
 | `$field` | Content field types: `UID` `Key Text` `Rich Text` `Title` `Select` |
-| `$values` | String of space separated search terms |
+| `$values` | `string` Space separated search terms |
 
 **whereHas**($field)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields: `id`<br>Content field types: `UID` |
+| `$field` | Content field types: All except `Group` |
+
+**whereMissing**($field)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Content field types: All except `Group` |
+
+**whereSimilar**($id, $value)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$id` | The document ID |
+| `$value` | `integer` Maximum number of documents that a term may appear in to still be considered relevant |
+
+**whereNear**($field, $latitude, $longitude, $radius)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Content field types: `GeoPoint` |
+| `$latitude` | `float` Latitude of the centre of the search area |
+| `$longitude ` | `float` Longitude of the centre of the search area |
+| `$radius ` | `float` Radius of search in kilometres |
