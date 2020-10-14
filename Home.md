@@ -1,4 +1,3 @@
-* **[Introduction](#introduction)**
 * **[Defining Documents](#defining-documents)**
 * **[Registering Documents](#registering-documents)**
 * **[Retrieving Documents](#retrieving-documents)**
@@ -6,8 +5,6 @@
   * [Chunking Results](#chunking-results)
 * **[Retrieving Single Documents](#retrieving-single-documents)**
   * [Single Type Documents](#single-type-documents)
-
-# Introduction
 
 # Defining Documents
 
