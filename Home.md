@@ -177,48 +177,48 @@ This is an alias for `whereAt`.
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
+| `$field` | `string` Field API ID<br><br>Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
 | `$value` | Single value (except for `tags`)<br>`array` Values (only for `tags`) |
 
 **whereNot**($field, $value)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
+| `$field` | `string` Field API ID<br><br>Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
 | `$value` | Single value |
 
 **whereAny**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` |
+| `$field` | `string` Field API ID<br><br>Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` |
 | `$values` | `array` Values |
 
 **whereIn**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields: `id`<br>Content field types: `UID` |
+| `$field` | `string` Field API ID<br><br>Document fields: `id`<br>Content field types: `UID` |
 | `$values` | `array` Values |
 
 **whereFulltext**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Content field types: `UID` `Key Text` `Rich Text` `Title` `Select` |
+| `$field` | `string` Field API ID<br><br>Content field types: `UID` `Key Text` `Rich Text` `Title` `Select` |
 | `$values` | `string` Space separated search terms |
 
 **whereHas**($field)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Content field types: All except `Group` |
+| `$field` | `string` Field API ID<br><br>Content field types: All except `Group` |
 
 **whereMissing**($field)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Content field types: All except `Group` |
+| `$field` | `string` Field API ID<br><br>Content field types: All except `Group` |
 
 **whereSimilar**($id, $value)
 
@@ -231,7 +231,29 @@ This is an alias for `whereAt`.
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Content field types: `GeoPoint` |
+| `$field` | `string` Field API ID<br><br>Content field types: `GeoPoint` |
 | `$latitude` | `float` Latitude of the centre of the search area |
 | `$longitude ` | `float` Longitude of the centre of the search area |
 | `$radius ` | `float` Radius of search in kilometres |
+
+**whereLt**($field, $value)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | `string` Field API ID<br><br>Content field types: `Number` |
+| `$value` | `float` Number value |
+
+**whereGt**($field, $value)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | `string` Field API ID<br><br>Content field types: `Number` |
+| `$value` | `float` Number value |
+
+**whereInRange**($field, $lowerLimit, $upperLimit)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | `string` Field API ID<br><br>Content field types: `Number` |
+| `$lowerLimit` | `float` Lower limit of the range |
+| `$upperLimit` | `float` Upper limit of the range |
