@@ -7,7 +7,7 @@
   * [Single Type Documents](#single-type-documents)
 * **[Querying](#querying)**
   * [Retrieving Results](#retrieving-results)
-  * [Where Clauses](#where-clauses)
+  * [Where Predicates](#where-predicates)
   * [Ordering](#ordering)
   * [Pagination](#pagination)
   * [Options](#options)
@@ -141,3 +141,46 @@ Or if you just want to retrieve a single result, you can call the `first` method
 $person = Query::where('type', 'person')->where('name', 'John')->first();
 ```
 
+### Where Predicates
+
+The Prismic API has a wide range of Predicates that can be used to query your repository. For each predicate you will find a corresponding `where` method below, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
+
+**where**
+
+This is an alias for `whereAt`.
+
+**whereAt**($field, $value)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Document fields<br>`type` `tags` `id`<br><br>Content field types<br>`UID` `Key Text` `Select` `Number` `Date` `Boolean` |
+| `$value` | Single value (for all but `tags`)<br>Array of values (only for `tags`) |
+
+
+**whereNot**($field, $value)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Document fields<br>`type` `tags` `id`<br><br>Content field types<br>`UID` `Key Text` `Select` `Number` `Date` `Boolean` |
+| `$value` | Single value |
+
+**whereAny**($field, $values)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Document fields<br>`type` `tags` `id`<br><br>Content field types<br>`UID` `Key Text` `Select` `Number` `Date` |
+| `$values` | Array of values |
+
+**whereIn**($field, $values)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Document fields<br>`id`<br><br>Content field types<br>`UID` |
+| `$values` | Array of values |
+
+**whereFulltext**($field, $values)
+
+| Argument | Accepted values |
+| -------- | --------------- |
+| `$field` | Content field types<br>`UID` `Key Text` `Rich Text` `Title` `Select` |
+| `$values` | Search terms |
