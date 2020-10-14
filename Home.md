@@ -143,44 +143,55 @@ $person = Query::where('type', 'person')->where('name', 'John')->first();
 
 ### Where Predicates
 
-The Prismic API has a wide range of Predicates that can be used to query your repository. For each predicate you will find a corresponding `where` method below, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
+The Prismic API has a wide range of predicates that can be used to query your repository. For each predicate you will find a corresponding `where` method below, along with usage guidance in line with the [Prismic documentation](https://prismic.io/docs/rest-api/query-the-api/predicates-reference).
 
-**where**
+**where**($field, $value)
 
 This is an alias for `whereAt`.
+
+***
 
 **whereAt**($field, $value)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields<br>`type` `tags` `id`<br><br>Content field types<br>`UID` `Key Text` `Select` `Number` `Date` `Boolean` |
+| `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
 | `$value` | Single value (for all but `tags`)<br>Array of values (only for `tags`) |
 
+***
 
 **whereNot**($field, $value)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields<br>`type` `tags` `id`<br><br>Content field types<br>`UID` `Key Text` `Select` `Number` `Date` `Boolean` |
-| `$value` | Single value |
+| `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` `Boolean` |
+| `$value` | `string` Single value |
+
+***
 
 **whereAny**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields<br>`type` `tags` `id`<br><br>Content field types<br>`UID` `Key Text` `Select` `Number` `Date` |
+| `$field` | Document fields: `type` `tags` `id`<br>Content field types: `UID` `Key Text` `Select` `Number` `Date` |
 | `$values` | Array of values |
+
+***
 
 **whereIn**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Document fields<br>`id`<br><br>Content field types<br>`UID` |
+| `$field` | Document fields: `id`<br>Content field types: `UID` |
 | `$values` | Array of values |
+
+***
 
 **whereFulltext**($field, $values)
 
 | Argument | Accepted values |
 | -------- | --------------- |
-| `$field` | Content field types<br>`UID` `Key Text` `Rich Text` `Title` `Select` |
-| `$values` | Search terms |
+| `$field` | Content field types: `UID` `Key Text` `Rich Text` `Title` `Select` |
+| `$values` | String of space separated search terms |
+
+***
