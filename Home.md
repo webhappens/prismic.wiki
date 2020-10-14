@@ -3,10 +3,10 @@
 * **[Retrieving Documents](#retrieving-documents)**
   * [Adding Additional Constraints](#adding-additional-constraints)
   * [Chunking Results](#chunking-results)
-* **[Retrieving Single Documents](#retrieving-single-documents)**
   * [Single Type Documents](#single-type-documents)
 * **[Querying](#querying)**
   * [Retrieving Results](#retrieving-results)
+  * [Find By ID](#find-by-id)
   * [Where Predicates](#where-predicates)
   * [Ordering](#ordering)
   * [Pagination](#pagination)
@@ -101,19 +101,9 @@ Article::chunk(100, function ($articles) {
 
 The largest chunk size is 100 due to a limit on the Prismic API.
 
-## Retrieving Single Documents
-
-In addition to retrieving all documents for a given Custom Type, you may also retrieve single records by passing an ID into the `find` method:
-
-```php
-$article = Article::find('WAjgAygABN3B0a-a');
-```
-
-An `Article` instance will be returned. If no `Article` is found with that ID then `null` will be returned.
-
 ### Single Type Documents
 
-If you have created a 'single', rather than 'repeatable', Custom Type in Prismic, you may use the `single` method to retrieve it without having to pass an ID:
+If you have created a 'single', rather than 'repeatable', Custom Type in Prismic, you may use the `single` method to retrieve it without having to add any constraints:
 
 ```php
 $homepage = Homepage::single();
@@ -127,11 +117,7 @@ There are two types of field that can be queried:
 
 **Document fields**
 
-Available on all documents and typically include `type` `tags` and `id`. Query constraints against these fields do not have to be scoped to a specific Custom Type:
-
-```php
-$query = Query::whereIn('id', ['WAjgAygABN3B0a-a', 'Zr0uKxAjAB4AcBlv']);
-```
+Available on all documents and typically include `type` `tags` and `id`. Query constraints against these fields do not have to be scoped to a specific Custom Type.
 
 **Content fields**
 
@@ -161,6 +147,21 @@ Or if you just want to retrieve a single result, you can call the `first` method
 
 ```php
 $person = Query::where('type', 'person')->where('name', 'John')->first();
+```
+
+### Find By ID
+
+If you already know the ID of document(s) you'd like to retrieve, you should use the `find` and `findMany` methods.
+
+The `find` method accepts a single document ID and will return an instance of that document. If no document exists with that ID, `null` will be returned.
+
+```php
+$document = Query::find('WAjgAygABN3B0a-a');
+```
+
+The `findMany` method accepts an array of document IDs and will return a Laravel Collection containing instances of each document. Any documents that do not exist will be ignored. If no documents are found the Collection will be empty.
+```php
+$documents = Query::findMany(['WAjgAygABN3B0a-a', 'Zr0u8hAcACAAbCKF']);
 ```
 
 ### Where Predicates
