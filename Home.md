@@ -117,7 +117,7 @@ There are two types of field that can be queried:
 
 **Document fields**
 
-Available on all documents and typically include `type` `tags` and `id`. Query constraints against these fields do not have to be scoped to a specific Custom Type.
+Available on all documents and typically includes `type` `tags` and `id`. Query constraints against these fields do not have to be scoped to a specific Custom Type.
 
 **Content fields**
 
@@ -151,7 +151,7 @@ $person = Query::where('type', 'person')->where('name', 'John')->first();
 
 ### Finding By ID
 
-If you already know the ID of document(s) you'd like to retrieve, you should use the `find` and `findMany` methods.
+If you already know the ID of document(s) you'd like to retrieve, you should use the `find` and `findMany` methods rather than `where` methods.
 
 The `find` method accepts a single document ID and will return an instance of that document. If no document exists with that ID, `null` will be returned.
 
